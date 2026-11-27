@@ -1,0 +1,919 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FindBack | Lost & Found Portal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --navy:#101b33;
+  --navy2:#192c4d;
+  --blue:#3478f6;
+  --blue2:#2057cb;
+  --bg:#f4f7fc;
+  --text:#1d2a40;
+  --muted:#77849a;
+  --border:#e5eaf2;
+  --white:#fff;
+  --green:#159765;
+  --red:#d94b59;
+  --shadow:0 12px 35px rgba(16,35,70,.07);
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:'DM Sans',Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+button,input,select,textarea {font:inherit}
+button,a {cursor:pointer}
+a {text-decoration:none}
+.hidden {display:none!important}
+
+/* NAVBAR */
+.navbar {
+  min-height:76px;
+  background:var(--navy);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 7%;
+  gap:20px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 4px 20px #07132930;
+}
+.logo {
+  font-family:Manrope,sans-serif;
+  color:white;
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+.logo span {color:#69a4ff}
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:24px;
+  flex-wrap:wrap;
+}
+.nav-links a,.nav-links button {
+  color:#dce6f7;
+  font-size:13px;
+  font-weight:700;
+  background:none;
+  border:0;
+}
+.nav-links a:hover,.nav-links button:hover {color:#79adff}
+.nav-links .nav-cta {
+  background:var(--blue);
+  color:white;
+  padding:10px 17px;
+  border-radius:7px;
+}
+.nav-links .nav-cta:hover {background:var(--blue2);color:white}
+.nav-links .logout-btn {
+  background:#d94b59;
+  color:white;
+  padding:9px 15px;
+  border-radius:7px;
+}
+
+/* WELCOME HERO */
+.hero {
+  min-height:600px;
+  display:flex;
+  align-items:center;
+  padding:80px 9%;
+  color:white;
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(7,17,37,.97),rgba(7,17,37,.83) 53%,rgba(7,17,37,.38)),
+    url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1900&q=90')
+    center/cover no-repeat;
+}
+.hero-content {max-width:720px;position:relative;z-index:2}
+.hero-label {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:#a9c9ff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:27px;
+}
+.dot {
+  width:8px;height:8px;border-radius:50%;
+  background:#43d69a;
+  box-shadow:0 0 12px #43d69a;
+}
+.hero h1 {
+  font-family:Manrope,sans-serif;
+  font-size:clamp(42px,6.5vw,70px);
+  line-height:1.12;
+  letter-spacing:-2.5px;
+  margin-bottom:22px;
+}
+.hero h1 span {color:#70aaff}
+.hero p {
+  color:#cbd7e9;
+  max-width:550px;
+  font-size:16px;
+  line-height:1.9;
+  margin-bottom:30px;
+}
+.hero-actions {display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary,.btn-outline {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  padding:14px 24px;
+  border-radius:7px;
+  font-size:14px;
+  font-weight:800;
+  border:0;
+  transition:.2s;
+}
+.btn-primary {background:var(--blue);color:white}
+.btn-primary:hover {background:var(--blue2);transform:translateY(-2px)}
+.btn-outline {border:1px solid #ffffff70;color:white;background:#ffffff0c}
+.btn-outline:hover {background:#ffffff20}
+.hero-trust {
+  display:flex;gap:22px;flex-wrap:wrap;
+  margin-top:38px;color:#d2dff1;font-size:12px;
+}
+
+/* WELCOME FEATURES */
+.section {padding:85px 8%}
+.section-title {text-align:center;max-width:650px;margin:0 auto 45px}
+.kicker {
+  color:var(--blue);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.section-title h2 {
+  font-family:Manrope,sans-serif;
+  font-size:clamp(28px,4vw,42px);
+  line-height:1.2;
+  letter-spacing:-1.3px;
+  color:var(--navy);
+  margin:13px 0;
+}
+.section-title p {color:var(--muted);font-size:14px}
+.feature-grid {
+  max-width:1150px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.feature {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:30px;
+  transition:.25s;
+}
+.feature:hover {transform:translateY(-5px);box-shadow:var(--shadow)}
+.feature-num {color:#aebbd0;font-size:12px;font-weight:800;letter-spacing:2px}
+.feature-icon {
+  width:48px;height:48px;border-radius:10px;
+  background:#eaf1ff;color:var(--blue);
+  display:grid;place-items:center;
+  font-size:25px;margin:23px 0 17px;
+}
+.feature h3 {font-family:Manrope,sans-serif;color:var(--navy);font-size:18px;margin-bottom:8px}
+.feature p {color:var(--muted);font-size:13px;line-height:1.8}
+
+/* BOTTOM CALL TO ACTION */
+.cta {
+  width:86%;max-width:1150px;margin:0 auto 80px;
+  padding:42px;border-radius:14px;
+  background:linear-gradient(120deg,#101b33,#1c3c70);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:25px;color:white;
+}
+.cta h2 {font:800 28px Manrope,sans-serif;margin-top:10px}
+.cta .kicker {color:#9fc5ff}
+
+/* AUTH PAGES */
+.auth-wrap {
+  min-height:calc(100vh - 76px);
+  display:grid;place-items:center;
+  padding:45px 18px;
+  background:
+    linear-gradient(135deg,rgba(8,20,43,.94),rgba(37,99,235,.78)),
+    url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1500&q=85') center/cover;
+}
+.auth-card {
+  width:min(450px,100%);
+  background:white;
+  border-radius:15px;
+  padding:37px;
+  box-shadow:0 25px 70px #0003;
+}
+.auth-card .logo {color:var(--navy);display:inline-block}
+.auth-card h1 {font:800 28px Manrope,sans-serif;color:var(--navy);margin-top:22px}
+.auth-subtitle {color:var(--muted);font-size:13px;margin:5px 0 25px}
+.field {margin-bottom:17px}
+.field label {display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#34435a}
+.field input,.field select,.field textarea,.search-input {
+  width:100%;padding:13px 14px;
+  border:1px solid #dce3ed;border-radius:7px;
+  background:#fbfcff;color:var(--text);outline:none;
+  font-size:13px;
+}
+.field input:focus,.field select:focus,.field textarea:focus,.search-input:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #3478f61a;
+}
+.field textarea {resize:vertical}
+.full-btn {width:100%;margin-top:5px}
+.auth-bottom {text-align:center;color:var(--muted);font-size:13px;margin-top:19px}
+.auth-bottom button {border:0;background:none;color:var(--blue);font-weight:800}
+.message {font-size:13px;font-weight:700;margin-top:12px}
+.success {color:var(--green)}
+.error {color:var(--red)}
+
+/* DASHBOARD HEADER */
+.page-header {
+  background:
+    radial-gradient(circle at 85% 10%,#4d8bff35,transparent 30%),
+    linear-gradient(120deg,#101b33,#1b3767);
+  color:white;padding:42px 8%;
+}
+.page-header h1 {font:800 32px Manrope,sans-serif}
+.page-header p {color:#c5d5ef;font-size:14px;margin-top:5px}
+.container {width:min(1120px,90%);margin:45px auto 70px}
+.stats-grid {
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:17px;margin-bottom:35px;
+}
+.stat-card {
+  background:white;border:1px solid var(--border);
+  border-radius:11px;padding:23px;
+  box-shadow:var(--shadow);
+}
+.stat-card h2 {font:800 32px Manrope,sans-serif;color:var(--blue)}
+.stat-card p {font-size:13px;color:var(--muted);font-weight:600}
+.panel {
+  background:white;border:1px solid var(--border);
+  border-radius:12px;padding:28px;box-shadow:var(--shadow);
+}
+.panel h2,.content-heading h2 {
+  font:800 22px Manrope,sans-serif;color:var(--navy);
+}
+.panel-sub {font-size:13px;color:var(--muted);margin:4px 0 22px}
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.content-heading {margin-bottom:18px}
+.content-heading p {font-size:13px;color:var(--muted)}
+.portal-block {margin-top:38px}
+.search-row {display:grid;grid-template-columns:1fr 190px;gap:12px;margin-bottom:20px}
+.items-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.item-card {
+  background:white;border:1px solid var(--border);
+  border-radius:11px;padding:23px;box-shadow:var(--shadow);
+  transition:.2s;border-top:3px solid var(--blue);
+}
+.item-card:hover {transform:translateY(-4px)}
+.item-card h3 {font:700 18px Manrope,sans-serif;margin:12px 0;color:var(--navy)}
+.item-card p {font-size:13px;color:var(--muted);margin:6px 0;overflow-wrap:anywhere}
+.tag {display:inline-block;background:#e5efff;color:#2055bb;padding:5px 11px;border-radius:20px;font-size:11px;font-weight:800}
+.tag.found {background:#def6e9;color:#13804e}
+.empty {text-align:center;color:var(--muted);padding:25px;grid-column:1/-1}
+
+/* TABLES */
+.table-wrap {overflow-x:auto;background:white;border:1px solid var(--border);border-radius:11px;box-shadow:var(--shadow)}
+table {width:100%;border-collapse:collapse;min-width:650px}
+th,td {padding:14px 16px;text-align:left;border-bottom:1px solid #edf0f6;font-size:13px}
+th {background:#f0f4fc;color:#253754;font-weight:800}
+td {color:#5e6c82}
+tbody tr:hover {background:#f8faff}
+.delete-btn {
+  border:0;background:#ffe8e9;color:#c52f3d;
+  padding:7px 11px;border-radius:5px;font-size:12px;font-weight:700;
+}
+.delete-btn:hover {background:#dc3545;color:white}
+.dash-section {margin-top:35px}
+.dash-section h2 {font:800 21px Manrope,sans-serif;margin-bottom:15px;color:var(--navy)}
+
+/* FOOTER */
+footer {background:var(--navy);color:#aebbd0;text-align:center;padding:25px;font-size:12px}
+footer strong {color:#69a4ff}
+
+/* RESPONSIVE */
+@media(max-width:800px) {
+  .navbar {padding:14px 5%;flex-direction:column}
+  .nav-links {justify-content:center;gap:15px}
+  .hero {min-height:540px;padding:65px 7%}
+  .feature-grid {grid-template-columns:1fr}
+  .stats-grid {grid-template-columns:repeat(2,1fr)}
+  .cta {flex-direction:column;align-items:flex-start;padding:28px}
+}
+@media(max-width:550px) {
+  .hero h1 {font-size:42px;letter-spacing:-1.5px}
+  .hero-trust {gap:10px}
+  .section {padding:60px 6%}
+  .form-grid,.search-row {grid-template-columns:1fr}
+  .auth-card {padding:27px 21px}
+  .panel {padding:20px}
+  .page-header h1 {font-size:26px}
+  .stats-grid {gap:10px}
+  .stat-card {padding:16px}
+  .stat-card h2 {font-size:26px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a class="logo" href="#" onclick="goHome();return false">Find<span>Back.</span></a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#" onclick="goHome();return false">Home</a>
+    <a href="#how" id="howNav" onclick="goHome();return true">How It Works</a>
+    <a href="#" id="loginNav" onclick="showView('login');return false">Login</a>
+    <a href="#" id="registerNav" class="nav-cta" onclick="showView('register');return false">Create Account</a>
+    <a href="#" id="dashboardNav" class="hidden" onclick="openDashboard();return false">Dashboard</a>
+    <button id="logoutNav" class="logout-btn hidden" onclick="logout()">Logout</button>
+  </nav>
+</header>
+
+<!-- HOME / WELCOME -->
+<main id="homeView">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-label"><span class="dot"></span> COMMUNITY LOST & FOUND PLATFORM</div>
+      <h1>Lost something?<br><span>Let's bring it back.</span></h1>
+      <p>A smarter way to report missing belongings, discover found items and reconnect people with the things that matter.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showView('register')">Get Started <span>→</span></button>
+        <button class="btn-outline" onclick="showView('login')">Sign In</button>
+      </div>
+      <div class="hero-trust">
+        <span>✓ Easy reporting</span>
+        <span>✓ Search found items</span>
+        <span>✓ Track your reports</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-title">
+      <span class="kicker">SIMPLE. USEFUL. COMMUNITY-DRIVEN.</span>
+      <h2>Finding what matters,<br>made easier.</h2>
+      <p>Whether you have lost something or found an item, FindBack helps you take the next step.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature">
+        <div class="feature-num">01 / REPORT</div>
+        <div class="feature-icon">⌕</div>
+        <h3>Report an Item</h3>
+        <p>Share details about an item you have lost or found through a simple report.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-num">02 / DISCOVER</div>
+        <div class="feature-icon">◇</div>
+        <h3>Discover Reports</h3>
+        <p>Search available reports by item name, description and location.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-num">03 / RECONNECT</div>
+        <div class="feature-icon">↗</div>
+        <h3>Track Your Reports</h3>
+        <p>Keep track of the lost and found reports you have submitted.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <span class="kicker">READY TO GET STARTED?</span>
+      <h2>Give lost belongings a way back home.</h2>
+    </div>
+    <button class="btn-primary" onclick="showView('register')">Create Your Account →</button>
+  </section>
+</main>
+
+<!-- LOGIN -->
+<main id="loginView" class="hidden">
+  <section class="auth-wrap">
+    <div class="auth-card">
+      <a class="logo" href="#" onclick="goHome();return false">Find<span>Back.</span></a>
+      <h1>Welcome Back</h1>
+      <p class="auth-subtitle">Sign in to continue to your account.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" placeholder="Enter your email" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="Enter your password" required>
+        </div>
+        <button class="btn-primary full-btn" type="submit">Sign In →</button>
+        <p id="loginMessage" class="message"></p>
+      </form>
+      <p class="auth-bottom">New to FindBack? <button onclick="showView('register')">Create an account</button></p>
+      <p class="auth-bottom"><button onclick="goHome()">← Back to Home</button></p>
+    </div>
+  </section>
+</main>
+
+<!-- REGISTER -->
+<main id="registerView" class="hidden">
+  <section class="auth-wrap">
+    <div class="auth-card">
+      <a class="logo" href="#" onclick="goHome();return false">Find<span>Back.</span></a>
+      <h1>Create Account</h1>
+      <p class="auth-subtitle">Join the community and help reconnect lost belongings.</p>
+      <form id="registerForm">
+        <div class="field">
+          <label for="regName">Full Name</label>
+          <input id="regName" type="text" placeholder="Enter your full name" required>
+        </div>
+        <div class="field">
+          <label for="regEmail">Email Address</label>
+          <input id="regEmail" type="email" placeholder="Enter your email address" required>
+        </div>
+        <div class="field">
+          <label for="regPassword">Password</label>
+          <input id="regPassword" type="password" minlength="6" placeholder="Minimum 6 characters" required>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm Password</label>
+          <input id="confirmPassword" type="password" placeholder="Enter password again" required>
+        </div>
+        <button class="btn-primary full-btn" type="submit">Create Account →</button>
+        <p id="registerMessage" class="message"></p>
+      </form>
+      <p class="auth-bottom">Already registered? <button onclick="showView('login')">Sign In</button></p>
+      <p class="auth-bottom"><button onclick="goHome()">← Back to Home</button></p>
+    </div>
+  </section>
+</main>
+
+<!-- USER PORTAL -->
+<main id="portalView" class="hidden">
+  <section class="page-header">
+    <span class="kicker" style="color:#9fc5ff">PERSONAL PORTAL</span>
+    <h1>Welcome back, <span id="portalName">User</span>.</h1>
+    <p>Report an item or explore community reports.</p>
+  </section>
+
+  <div class="container">
+    <section class="panel">
+      <h2>Submit a Report</h2>
+      <p class="panel-sub">Provide accurate details to help identify the item.</p>
+      <form id="itemForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="itemType">Report Type</label>
+            <select id="itemType" required>
+              <option value="">Select report type</option>
+              <option value="Lost">I Lost Something</option>
+              <option value="Found">I Found Something</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="itemTitle">Item Name</label>
+            <input id="itemTitle" type="text" placeholder="e.g. Black wallet" required>
+          </div>
+          <div class="field">
+            <label for="itemLocation">Location</label>
+            <input id="itemLocation" type="text" placeholder="Where was it lost or found?" required>
+          </div>
+          <div class="field">
+            <label for="itemDate">Date</label>
+            <input id="itemDate" type="date" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="itemDescription">Description</label>
+          <textarea id="itemDescription" rows="4" placeholder="Describe the item, colour, brand or identifying marks..." required></textarea>
+        </div>
+        <button class="btn-primary" type="submit">Submit Report →</button>
+        <p id="itemMessage" class="message"></p>
+      </form>
+    </section>
+
+    <section class="portal-block">
+      <div class="content-heading">
+        <h2>Community Reports</h2>
+        <p>Explore items reported by community members.</p>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="searchInput" type="search" placeholder="Search item or location...">
+        <select class="search-input" id="filterType">
+          <option value="All">All Reports</option>
+          <option value="Lost">Lost Items</option>
+          <option value="Found">Found Items</option>
+        </select>
+      </div>
+      <div class="items-grid" id="itemsList"></div>
+    </section>
+  </div>
+</main>
+
+<!-- USER DASHBOARD -->
+<main id="dashboardView" class="hidden">
+  <section class="page-header">
+    <span class="kicker" style="color:#9fc5ff">ACCOUNT OVERVIEW</span>
+    <h1>My Dashboard</h1>
+    <p id="dashboardWelcome">Manage your submitted reports.</p>
+  </section>
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card"><h2 id="totalCount">0</h2><p>Total Reports</p></div>
+      <div class="stat-card"><h2 id="lostCount">0</h2><p>Lost Reports</p></div>
+      <div class="stat-card"><h2 id="foundCount">0</h2><p>Found Reports</p></div>
+      <div class="stat-card"><h2 id="openCount">0</h2><p>Open Reports</p></div>
+    </div>
+    <section class="dash-section">
+      <h2>My Submitted Reports</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Type</th><th>Location</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody id="myReports"></tbody>
+        </table>
+      </div>
+    </section>
+    <button class="btn-primary" style="margin-top:25px" onclick="showView('portal')">Submit New Report →</button>
+  </div>
+</main>
+
+<!-- ADMIN DASHBOARD -->
+<main id="adminView" class="hidden">
+  <section class="page-header">
+    <span class="kicker" style="color:#9fc5ff">SYSTEM MANAGEMENT</span>
+    <h1>Administrator Dashboard</h1>
+    <p>Overview of users and community reports.</p>
+  </section>
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card"><h2 id="adminUsers">0</h2><p>Registered Users</p></div>
+      <div class="stat-card"><h2 id="adminTotal">0</h2><p>Total Reports</p></div>
+      <div class="stat-card"><h2 id="adminLost">0</h2><p>Lost Reports</p></div>
+      <div class="stat-card"><h2 id="adminFound">0</h2><p>Found Reports</p></div>
+    </div>
+
+    <section class="dash-section">
+      <h2>All Community Reports</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Type</th><th>Reported By</th><th>Location</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="adminReports"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dash-section">
+      <h2>Registered Users</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+          <tbody id="adminUserList"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p><strong>FINDBACK.</strong> — Lost & Found Management Portal</p>
+  <p>Academic Mini Project · 2026</p>
+</footer>
+
+<script>
+/* STORAGE HELPERS */
+const ADMIN_EMAIL = "admin@lostfound.com";
+const ADMIN_PASSWORD = "Admin123!";
+
+function read(key) {
+  try { return JSON.parse(localStorage.getItem(key) || "[]"); }
+  catch { return []; }
+}
+function currentUser() {
+  try { return JSON.parse(localStorage.getItem("currentUser") || "null"); }
+  catch { return null; }
+}
+function save(key,value) {
+  localStorage.setItem(key,JSON.stringify(value));
+}
+function users() { return read("users"); }
+function reports() { return read("items"); }
+
+function setupAdmin() {
+  const list = users();
+  if (!list.some(u => u.email === ADMIN_EMAIL)) {
+    list.push({
+      id:"admin",
+      name:"Administrator",
+      email:ADMIN_EMAIL,
+      password:ADMIN_PASSWORD,
+      role:"admin"
+    });
+    save("users",list);
+  }
+}
+
+/* SAFE TEXT */
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+/* VIEW CONTROL */
+const views = ["home","login","register","portal","dashboard","admin"];
+
+function showView(name) {
+  const user = currentUser();
+
+  if (["portal","dashboard","admin"].includes(name) && !user) {
+    name = "login";
+  }
+  if (name === "admin" && user?.role !== "admin") {
+    name = "dashboard";
+  }
+  if (name === "dashboard" && user?.role !== "user") {
+    name = user?.role === "admin" ? "admin" : "login";
+  }
+
+  views.forEach(v => {
+    document.getElementById(v+"View").classList.toggle("hidden",v !== name);
+  });
+
+  updateNavigation();
+
+  if (name === "portal") {
+    document.getElementById("portalName").textContent = user.name;
+    renderItems();
+  }
+  if (name === "dashboard") renderUserDashboard();
+  if (name === "admin") renderAdminDashboard();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goHome() {
+  if (currentUser()) {
+    showView(currentUser().role === "admin" ? "admin" : "portal");
+  } else {
+    showView("home");
+  }
+}
+
+function openDashboard() {
+  const user = currentUser();
+  if (!user) return showView("login");
+  showView(user.role === "admin" ? "admin" : "dashboard");
+}
+
+function updateNavigation() {
+  const user = currentUser();
+  document.getElementById("loginNav").classList.toggle("hidden",!!user);
+  document.getElementById("registerNav").classList.toggle("hidden",!!user);
+  document.getElementById("dashboardNav").classList.toggle("hidden",!user);
+  document.getElementById("logoutNav").classList.toggle("hidden",!user);
+  document.getElementById("howNav").classList.toggle("hidden",!!user);
+  document.getElementById("dashboardNav").textContent =
+    user?.role === "admin" ? "Admin Dashboard" : "My Dashboard";
+}
+
+function logout() {
+  localStorage.removeItem("currentUser");
+  showView("home");
+}
+
+/* REGISTRATION */
+document.getElementById("registerForm").addEventListener("submit",function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim().toLowerCase();
+  const password = document.getElementById("regPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+  const message = document.getElementById("registerMessage");
+
+  if (password.length < 6) {
+    message.textContent = "Password must contain at least 6 characters.";
+    message.className = "message error";
+    return;
+  }
+  if (password !== confirm) {
+    message.textContent = "Passwords do not match.";
+    message.className = "message error";
+    return;
+  }
+
+  const list = users();
+  if (list.some(u => u.email === email)) {
+    message.textContent = "This email is already registered.";
+    message.className = "message error";
+    return;
+  }
+
+  list.push({
+    id:"user_"+Date.now(),
+    name,email,password,role:"user"
+  });
+  save("users",list);
+
+  message.textContent = "Account created successfully! Please sign in.";
+  message.className = "message success";
+  this.reset();
+
+  setTimeout(() => showView("login"),1000);
+});
+
+/* LOGIN */
+document.getElementById("loginForm").addEventListener("submit",function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password = document.getElementById("loginPassword").value;
+  const message = document.getElementById("loginMessage");
+
+  const user = users().find(u => u.email === email && u.password === password);
+
+  if (!user) {
+    message.textContent = "Incorrect email or password. Please try again.";
+    message.className = "message error";
+    return;
+  }
+
+  save("currentUser",{
+    id:user.id,name:user.name,email:user.email,role:user.role
+  });
+
+  this.reset();
+  showView(user.role === "admin" ? "admin" : "portal");
+});
+
+/* REPORT SUBMISSION */
+document.getElementById("itemForm").addEventListener("submit",function(e) {
+  e.preventDefault();
+
+  const user = currentUser();
+  if (!user) return showView("login");
+
+  const item = {
+    id:"item_"+Date.now(),
+    userId:user.id,
+    userName:user.name,
+    type:document.getElementById("itemType").value,
+    title:document.getElementById("itemTitle").value.trim(),
+    location:document.getElementById("itemLocation").value.trim(),
+    date:document.getElementById("itemDate").value,
+    description:document.getElementById("itemDescription").value.trim(),
+    status:"Open"
+  };
+
+  const list = reports();
+  list.push(item);
+  save("items",list);
+
+  this.reset();
+  const message = document.getElementById("itemMessage");
+  message.textContent = "Your report has been submitted successfully!";
+  message.className = "message success";
+
+  renderItems();
+});
+
+/* COMMUNITY REPORTS */
+function renderItems() {
+  const target = document.getElementById("itemsList");
+  if (!target) return;
+
+  const search = (document.getElementById("searchInput")?.value || "").toLowerCase().trim();
+  const filter = document.getElementById("filterType")?.value || "All";
+
+  const filtered = reports().filter(item => {
+    const text = [item.title,item.location,item.description].join(" ").toLowerCase();
+    return text.includes(search) && (filter === "All" || item.type === filter);
+  });
+
+  if (!filtered.length) {
+    target.innerHTML = '<p class="empty">No reports found. Try another search.</p>';
+    return;
+  }
+
+  target.innerHTML = filtered.slice().reverse().map(item => `
+    <article class="item-card">
+      <span class="tag ${item.type === "Found" ? "found" : ""}">${safe(item.type)}</span>
+      <h3>${safe(item.title)}</h3>
+      <p><strong>Location:</strong> ${safe(item.location)}</p>
+      <p><strong>Date:</strong> ${safe(item.date)}</p>
+      <p>${safe(item.description)}</p>
+      <p><strong>Status:</strong> ${safe(item.status)}</p>
+    </article>
+  `).join("");
+}
+
+document.getElementById("searchInput").addEventListener("input",renderItems);
+document.getElementById("filterType").addEventListener("change",renderItems);
+
+/* USER DASHBOARD */
+function renderUserDashboard() {
+  const user = currentUser();
+  if (!user || user.role !== "user") return;
+
+  const mine = reports().filter(item => item.userId === user.id);
+
+  document.getElementById("dashboardWelcome").textContent =
+    "Welcome, "+user.name+". Here is your report activity.";
+
+  document.getElementById("totalCount").textContent = mine.length;
+  document.getElementById("lostCount").textContent = mine.filter(i=>i.type==="Lost").length;
+  document.getElementById("foundCount").textContent = mine.filter(i=>i.type==="Found").length;
+  document.getElementById("openCount").textContent = mine.filter(i=>i.status==="Open").length;
+
+  const tbody = document.getElementById("myReports");
+  if (!mine.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="empty">You have not submitted any reports yet.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = mine.slice().reverse().map(item => `
+    <tr>
+      <td>${safe(item.title)}</td>
+      <td>${safe(item.type)}</td>
+      <td>${safe(item.location)}</td>
+      <td>${safe(item.date)}</td>
+      <td>${safe(item.status)}</td>
+    </tr>
+  `).join("");
+}
+
+/* ADMIN DASHBOARD */
+function renderAdminDashboard() {
+  const user = currentUser();
+  if (!user || user.role !== "admin") return;
+
+  const list = reports();
+  const memberList = users().filter(u=>u.role==="user");
+
+  document.getElementById("adminUsers").textContent = memberList.length;
+  document.getElementById("adminTotal").textContent = list.length;
+  document.getElementById("adminLost").textContent = list.filter(i=>i.type==="Lost").length;
+  document.getElementById("adminFound").textContent = list.filter(i=>i.type==="Found").length;
+
+  const reportBody = document.getElementById("adminReports");
+  if (!list.length) {
+    reportBody.innerHTML = '<tr><td colspan="7" class="empty">No reports submitted yet.</td></tr>';
+  } else {
+    reportBody.innerHTML = list.slice().reverse().map(item => `
+      <tr>
+        <td>${safe(item.title)}</td>
+        <td>${safe(item.type)}</td>
+        <td>${safe(item.userName)}</td>
+        <td>${safe(item.location)}</td>
+        <td>${safe(item.date)}</td>
+        <td>${safe(item.status)}</td>
+        <td><button class="delete-btn" onclick="deleteReport('${safe(item.id)}')">Delete</button></td>
+      </tr>
+    `).join("");
+  }
+
+  const userBody = document.getElementById("adminUserList");
+  userBody.innerHTML = memberList.length
+    ? memberList.map(u=>`<tr><td>${safe(u.name)}</td><td>${safe(u.email)}</td><td>User</td></tr>`).join("")
+    : '<tr><td colspan="3" class="empty">No registered users yet.</td></tr>';
+}
+
+function deleteReport(id) {
+  const user = currentUser();
+  if (!user || user.role !== "admin") return;
+
+  if (!confirm("Are you sure you want to delete this report?")) return;
+
+  save("items",reports().filter(item=>item.id!==id));
+  renderAdminDashboard();
+}
+
+/* START APPLICATION */
+setupAdmin();
+
+if (currentUser()) {
+  showView(currentUser().role === "admin" ? "admin" : "portal");
+} else {
+  showView("home");
+}
+</script>
+
+</body>
+</html>
